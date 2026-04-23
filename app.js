@@ -20,11 +20,17 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/health', (req, res) => {
+  res.status(200).send('ok');
+});
+
 app.use(session({
   secret: process.env.SESSION_SECRET || 'super_secret_key',
   resave: false,
   saveUninitialized: false
 }));
+
 app.use(attachLocals);
 
 app.use(pageRoutes);
