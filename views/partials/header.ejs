@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АПТ Docker Express</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="page-wrap">
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="/" class="logo">АПТ Docker Express</a>
+      <nav class="main-nav">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Главная</a>
+        <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">О нас</a>
+        <a href="/contacts" class="<%= currentPath === '/contacts' ? 'active' : '' %>">Контакты</a>
+        <% if (currentUser) { %>
+          <a href="/students" class="<%= currentPath.startsWith('/students') ? 'active' : '' %>">Студенты</a>
+          <a href="/teachers" class="<%= currentPath.startsWith('/teachers') ? 'active' : '' %>">Преподаватели</a>
+          <% if (currentUser.role === 'admin') { %>
+            <a href="/admin" class="<%= currentPath === '/admin' ? 'active' : '' %>">Админка</a>
+          <% } %>
+        <% } %>
+      </nav>
+      <div class="auth-box">
+        <% if (currentUser) { %>
+          <span class="user-badge"><%= currentUser.username %> • <%= currentUser.role %></span>
+          <form action="/logout" method="POST">
+            <button class="btn btn-light" type="submit">Выйти</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="btn btn-light">Вход</a>
+          <a href="/register" class="btn btn-primary">Регистрация</a>
+        <% } %>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <% if (message) { %>
+        <div class="alert <%= message.type === 'success' ? 'alert-success' : 'alert-error' %>"><%= message.text %></div>
+      <% } %>

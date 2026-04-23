@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Вход</h1>
+    <p>Демо-данные: <strong>admin / admin123</strong> или <strong>user / user123</strong></p>
+    <form action="/login" method="POST" class="form-grid">
+      <label>
+        <span>Логин</span>
+        <input type="text" name="username" required>
+      </label>
+      <label>
+        <span>Пароль</span>
+        <input type="password" name="password" required>
+      </label>
+      <button type="submit" class="btn btn-primary full">Войти</button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

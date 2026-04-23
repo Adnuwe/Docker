@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<section class="page-head page-head-row">
+  <div>
+    <h1>Студенты</h1>
+    <p>Список студентов из базы данных.</p>
+  </div>
+  <% if (currentUser && currentUser.role === 'admin') { %>
+    <a href="/admin/students/new" class="btn btn-primary">Добавить студента</a>
+  <% } %>
+</section>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Фото</th>
+        <th>ФИО</th>
+        <th>Группа</th>
+        <th>Возраст</th>
+        <th>Email</th>
+        <th>Средний балл</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach(student => { %>
+        <tr>
+          <td><img class="thumb" src="<%= student.photo_path %>" alt="Фото"></td>
+          <td><%= student.full_name %></td>
+          <td><%= student.group_name %></td>
+          <td><%= student.age %></td>
+          <td><%= student.email %></td>
+          <td><%= student.avg_grade %></td>
+          <td class="actions-cell">
+            <a class="btn btn-small btn-outline" href="/students/<%= student.id %>">Подробнее</a>
+            <% if (currentUser && currentUser.role === 'admin') { %>
+              <a class="btn btn-small btn-primary" href="/admin/students/<%= student.id %>/edit">Изменить</a>
+              <form action="/admin/students/<%= student.id %>/delete" method="POST" class="inline-form">
+                <button class="btn btn-small btn-danger" type="submit">Удалить</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

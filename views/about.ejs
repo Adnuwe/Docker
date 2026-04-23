@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <h1>О нас</h1>
+  <p>Этот проект создан как учебный Docker-вариант сайта АПТ с MySQL и ролями доступа.</p>
+</section>
+
+<section class="section-grid three">
+  <article class="info-card">
+    <img src="/photos/4.jpg" alt="О проекте">
+    <h3>Структура проекта</h3>
+    <p>Приложение работает на Node.js и Express, а интерфейс собран на EJS-шаблонах.</p>
+  </article>
+  <article class="info-card">
+    <img src="/photos/5.jpg" alt="Docker">
+    <h3>Docker</h3>
+    <p>Используются два контейнера: приложение и база данных MySQL.</p>
+  </article>
+  <article class="info-card">
+    <img src="/photos/3.jpg" alt="База данных">
+    <h3>База данных</h3>
+    <p>При первом запуске автоматически создаются таблицы и тестовые записи.</p>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

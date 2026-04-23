@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<section class="detail-card">
+  <div class="detail-image">
+    <img src="<%= student.photo_path %>" alt="Фото студента">
+  </div>
+  <div class="detail-info">
+    <h1><%= student.full_name %></h1>
+    <div class="detail-grid">
+      <div><strong>Группа:</strong> <%= student.group_name %></div>
+      <div><strong>Возраст:</strong> <%= student.age %></div>
+      <div><strong>Email:</strong> <%= student.email %></div>
+      <div><strong>Телефон:</strong> <%= student.phone %></div>
+      <div><strong>Город:</strong> <%= student.city %></div>
+      <div><strong>Специальность:</strong> <%= student.specialty %></div>
+      <div><strong>Средний балл:</strong> <%= student.avg_grade %></div>
+    </div>
+    <div class="hero-actions">
+      <a href="/students" class="btn btn-outline">Назад</a>
+      <% if (currentUser && currentUser.role === 'admin') { %>
+        <a href="/admin/students/<%= student.id %>/edit" class="btn btn-primary">Редактировать</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

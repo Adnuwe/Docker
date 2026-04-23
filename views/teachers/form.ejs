@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+
+<section class="auth-section wide-section">
+  <div class="auth-card wide-card">
+    <h1><%= title %></h1>
+    <form action="<%= formAction %>" method="POST" class="form-grid two-columns">
+      <label><span>ФИО</span><input type="text" name="full_name" value="<%= teacher?.full_name || '' %>" required></label>
+      <label><span>Кафедра</span><input type="text" name="department" value="<%= teacher?.department || '' %>" required></label>
+      <label><span>Стаж</span><input type="number" name="experience_years" value="<%= teacher?.experience_years || '' %>" required></label>
+      <label><span>Email</span><input type="email" name="email" value="<%= teacher?.email || '' %>" required></label>
+      <label><span>Телефон</span><input type="text" name="phone" value="<%= teacher?.phone || '' %>" required></label>
+      <label><span>Предмет</span><input type="text" name="subject_name" value="<%= teacher?.subject_name || '' %>" required></label>
+      <label><span>Кабинет</span><input type="text" name="office_room" value="<%= teacher?.office_room || '' %>" required></label>
+      <label><span>Должность</span><input type="text" name="degree_title" value="<%= teacher?.degree_title || '' %>" required></label>
+      <label class="full-width"><span>Путь к фото</span><input type="text" name="photo_path" value="<%= teacher?.photo_path || '/photos/12.jpg' %>"></label>
+      <p class="form-note full-width">Файл фотографии добавляешь сам в <strong>public/photos/</strong>. Путь оставлен прежним.</p>
+      <button type="submit" class="btn btn-primary full-width">Сохранить</button>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

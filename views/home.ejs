@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Docker-проект</span>
+    <h1>АПТ в мягком синем стиле</h1>
+    <p>Готовый учебный сайт с регистрацией, ролями, MySQL и двумя таблицами: студенты и преподаватели.</p>
+    <div class="hero-actions">
+      <% if (currentUser) { %>
+        <a href="/students" class="btn btn-primary">Открыть студентов</a>
+        <a href="/teachers" class="btn btn-outline">Открыть преподавателей</a>
+      <% } else { %>
+        <a href="/login" class="btn btn-primary">Войти</a>
+        <a href="/register" class="btn btn-outline">Создать аккаунт</a>
+      <% } %>
+    </div>
+    <div class="stats-grid compact-stats">
+      <div class="stat-card"><strong><%= stats.students %></strong><span>студентов</span></div>
+      <div class="stat-card"><strong><%= stats.teachers %></strong><span>преподавателей</span></div>
+      <div class="stat-card"><strong>2</strong><span>роли доступа</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="/photos/5.jpg" alt="Главная">
+  </div>
+</section>
+
+<section class="section-grid three">
+  <article class="info-card">
+    <img src="/photos/2.jpg" alt="Интерфейс">
+    <h3>Современный интерфейс</h3>
+    <p>Светлый мягкий фон, тёмно-синяя шапка и аккуратные карточки.</p>
+  </article>
+  <article class="info-card">
+    <img src="/photos/3.jpg" alt="Функции">
+    <h3>Полезные функции</h3>
+    <p>Авторизация, просмотр записей и управление контентом для администратора.</p>
+  </article>
+  <article class="info-card">
+    <img src="/photos/4.jpg" alt="Docker">
+    <h3>Готово к запуску</h3>
+    <p>Проект запускается одной командой через <code>docker compose up --build</code>.</p>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

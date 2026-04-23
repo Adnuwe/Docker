@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<section class="page-head">
+  <h1>Панель администратора</h1>
+  <p>Здесь можно быстро перейти к управлению контентом.</p>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card"><strong><%= stats.students %></strong><span>студентов</span></div>
+  <div class="stat-card"><strong><%= stats.teachers %></strong><span>преподавателей</span></div>
+  <div class="stat-card"><strong><%= stats.users %></strong><span>пользователей</span></div>
+</section>
+
+<section class="section-grid three admin-grid">
+  <article class="info-card">
+    <h3>Студенты</h3>
+    <p>Просмотр и редактирование записей о студентах.</p>
+    <div class="hero-actions">
+      <a href="/students" class="btn btn-outline">Открыть</a>
+      <a href="/admin/students/new" class="btn btn-primary">Добавить</a>
+    </div>
+  </article>
+  <article class="info-card">
+    <h3>Преподаватели</h3>
+    <p>Управление преподавателями и их карточками.</p>
+    <div class="hero-actions">
+      <a href="/teachers" class="btn btn-outline">Открыть</a>
+      <a href="/admin/teachers/new" class="btn btn-primary">Добавить</a>
+    </div>
+  </article>
+  <article class="info-card">
+    <h3>Демо-доступ</h3>
+    <p>Админ: <strong>admin / admin123</strong><br>Пользователь: <strong>user / user123</strong></p>
+  </article>
+</section>
+
+<%- include('../partials/footer') %>

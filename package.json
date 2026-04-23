@@ -1,0 +1,16 @@
+{
+  "name": "apt-docker-express-proper",
+  "version": "1.0.0",
+  "description": "APT Docker project with Express, EJS and MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.15.1"
+  }
+}
